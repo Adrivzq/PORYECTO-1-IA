@@ -34,3 +34,12 @@ Thumbs.db
 dist/
 build/
 *.egg-info/
+
+# Local tooling
+.claude/
+docs/_build/
+data/road_cache.db
+data/fuel_cache.json
+models/labelled_scenarios.pkl
+models/labelled_partial.pkl
+models/mlp_checkpoints.pkl

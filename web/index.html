@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA Delivery · Planificador de rutas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230EA5A4'/%3E%3Cpath d='M8 21c4 0 4-10 8-10s4 10 8 10' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <aside class="panel" id="panel">
+    <header class="brand">
+      <div class="logo" id="logo"></div>
+      <div>
+        <h1>IA Delivery</h1>
+        <p>Planificador de rutas perecederas</p>
+      </div>
+    </header>
+
+    <section class="view" id="view-setup">
+      <div class="scroll">
+        <div class="block">
+          <div class="block-head"><span class="step">1</span><h2>Escenario</h2>
+            <button class="ghost icon-btn" id="shuffle" title="Otra muestra de pedidos"></button></div>
+          <label class="field-label">Pedidos simultáneos</label>
+          <div class="segmented" id="seg-orders">
+            <button data-v="25">25</button><button data-v="50">50</button><button data-v="100" class="on">100</button>
+            <button data-v="250">250</button><button data-v="500">500</button>
+          </div>
+          <button class="link-btn" id="btn-custom">Usar mis propios pedidos (CSV)</button>
+          <div class="custom-note" id="custom-note" hidden><span id="custom-count"></span><button class="link-btn" id="custom-clear">Volver a la base de datos</button></div>
+          <div class="chips" id="scenario-chips"></div>
+          <div class="notice" id="rejected-note" hidden></div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><span class="step">2</span><h2>Flota</h2></div>
+          <p class="hint auto-note">El modelo decide cuántos camiones hacen falta, qué lleva cada uno y cómo repartir el frío. Aquí solo describes cómo es cada camión.</p>
+          <div class="switch-row">
+            <div>
+              <strong>Flota con frío</strong>
+              <small>El modelo decide cuántos camiones son frigoríficos (3 compartimentos) y cuántos convencionales. Apagado: todos convencionales</small>
+            </div>
+            <label class="switch"><input type="checkbox" id="refrigerated" checked><span></span></label>
+          </div>
+          <div class="compartments" id="compartments"></div>
+
+          <div class="fuel-card">
+            <div><strong>Coste por km automático</strong><small id="fuel-text"></small></div>
+            <label class="switch"><input type="checkbox" id="cost-auto" checked><span></span></label>
+          </div>
+          <details class="advanced truck-params">
+            <summary id="truck-summary">Características del camión</summary>
+            <div class="slider-row"><label>Capacidad <b id="v-capacity"></b></label>
+              <input type="range" id="capacity" min="8000" max="40000" step="1000" value="24000"></div>
+            <p class="hint">Unidades de producto que caben en cada camión. Un pedido nunca se parte entre camiones.</p>
+            <div class="slider-row"><label>Velocidad media <b id="v-speed"></b></label>
+              <input type="range" id="speed" min="40" max="90" step="5" value="60"></div>
+            <p class="hint">Velocidad media de planificación (incluye tráfico y descansos). En el mapa los camiones circulan como máximo a 90 km/h en autovía y autopista y a 80 km/h en carretera convencional.</p>
+            <div class="slider-row"><label>Coste por km <b id="v-cost"></b></label>
+              <input type="range" id="cost" min="0.6" max="2.4" step="0.05" value="1.15"></div>
+            <p class="hint">Se calcula solo a partir del precio del gasóleo. Desactiva «Coste por km automático» para fijarlo a mano. Los frigoríficos cuestan un 25 % más.</p>
+          </details>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><span class="step">3</span><h2>Caducidad</h2></div>
+          <div class="slider-row"><label>Frescura exigida <b id="v-fresh"></b></label>
+            <input type="range" id="fresh" min="10" max="100" step="5" value="100"></div>
+          <p class="hint" id="fresh-hint"></p>
+          <div class="switch-row">
+            <div><strong>Fórmula literal del enunciado</strong><small>Fecha pedido + fabricación + caducidad. Deja casi todos los pedidos inviables</small></div>
+            <label class="switch"><input type="checkbox" id="literal"><span></span></label>
+          </div>
+          <p class="hint">Las esperas las decide el modelo: si un pedido caduca más tarde, su camión puede salir después para atender antes otra ruta y así necesitar menos camiones, siempre sin pasar la caducidad.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><span class="step">4</span><h2>Motor de rutas</h2></div>
+          <div class="engines" id="engines"></div>
+          <details class="advanced">
+            <summary>Opciones avanzadas</summary>
+            <div class="slider-row" id="row-limit"><label>Tiempo máximo OR-Tools <b id="v-limit"></b></label>
+              <input type="range" id="limit" min="3" max="60" step="1" value="10"></div>
+            <div class="slider-row" id="row-samples"><label>Intentos de la red neuronal <b id="v-samples"></b></label>
+              <input type="range" id="samples" min="1" max="64" step="1" value="16"></div>
+            <div class="mini-engines" id="mini-engines"></div>
+          </details>
+        </div>
+      </div>
+      <footer class="foot">
+        <button class="primary" id="run"><span class="run-label">Calcular rutas</span></button>
+      </footer>
+    </section>
+
+    <section class="view" id="view-results" hidden>
+      <div class="scroll">
+        <div class="results-head">
+          <button class="ghost back" id="back"></button>
+          <div><h2 id="res-title"></h2><p id="res-sub"></p></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="notice" id="res-rejected" hidden></div>
+        <div class="list-head"><h3>Rutas</h3><span id="routes-count"></span></div>
+        <div class="prio-legend" title="Color según el margen de caducidad de la ruta"><span>Más urgente</span><i></i><span>Más margen</span></div>
+        <div class="routes" id="routes"></div>
+      </div>
+    </section>
+  </aside>
+
+  <nav class="toolbar" id="toolbar">
+    <button class="pill" id="btn-roads" title="Dibujar las rutas por las carreteras reales"><span class="ic" data-ic="road"></span><span id="roads-label">Calles reales</span></button>
+    <button class="pill" id="btn-compare"><span class="ic" data-ic="scale"></span>Comparar motores</button>
+    <button class="pill" id="btn-models"><span class="ic" data-ic="brain"></span>Modelo IA</button>
+    <button class="pill round" id="btn-theme" title="Cambiar tema"><span class="ic" data-ic="moon"></span></button>
+  </nav>
+
+  <div class="dock" id="dock" hidden>
+    <button class="round-btn" id="play"></button>
+    <input type="range" id="clock" min="0" max="1000" value="0">
+    <div class="clock-label" id="clock-label"></div>
+    <div class="speed-now" id="speed-now" hidden></div>
+    <div class="segmented tiny" id="seg-speed"><button data-v="0.5">30min/s</button><button data-v="1">1h/s</button><button data-v="3" class="on">3h/s</button><button data-v="12">12h/s</button><button data-v="36">36h/s</button></div>
+    <button class="pill" id="btn-fleet"><span class="ic" data-ic="truck"></span>Flota</button>
+  </div>
+
+  <div class="speed-legend" id="speed-legend" hidden>
+    <b>Velocidad (máx. 90 autovía · 80 carretera)</b>
+    <span><i style="background:#e5484d"></i>&lt; 40</span><span><i style="background:#f08c2e"></i>40–70</span>
+    <span><i style="background:#f2c230"></i>70–85</span><span><i style="background:#2fbf71"></i>85–90 km/h</span>
+  </div>
+
+  <section class="sheet" id="sheet" hidden>
+    <div class="sheet-head">
+      <div><h3 id="sheet-title"></h3><p id="sheet-sub"></p></div>
+      <button class="ghost icon-btn" id="sheet-close" data-ic="x"></button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </section>
+
+  <div class="overlay" id="modal" hidden>
+    <div class="modal">
+      <button class="ghost icon-btn modal-close" id="modal-close" data-ic="x"></button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="loading" id="loading" hidden>
+    <div class="loader">
+      <div class="road"><i></i><i></i><i></i></div>
+      <strong id="loading-title">Calculando rutas…</strong>
+      <small id="loading-sub"></small>
+      <div class="bar"><span id="loading-bar"></span></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

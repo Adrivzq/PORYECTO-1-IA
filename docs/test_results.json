@@ -1,0 +1,432 @@
+{
+ "cases": [
+  {
+   "file": "tests.acceptance.test_statement_scenarios",
+   "name": "test_every_order_goes_in_a_single_vehicle_before_expiring",
+   "time": 8.147,
+   "status": "passed"
+  },
+  {
+   "file": "tests.acceptance.test_statement_scenarios",
+   "name": "test_strict_freshness_still_delivers_on_time_with_more_resources",
+   "time": 0.038,
+   "status": "passed"
+  },
+  {
+   "file": "tests.acceptance.test_statement_scenarios",
+   "name": "test_refrigerated_compartments_are_never_exceeded",
+   "time": 0.019,
+   "status": "passed"
+  },
+  {
+   "file": "tests.acceptance.test_statement_scenarios",
+   "name": "test_full_scale_scenario_of_500_orders_with_the_neural_engine",
+   "time": 9.033,
+   "status": "passed"
+  },
+  {
+   "file": "tests.acceptance.test_statement_scenarios",
+   "name": "test_literal_statement_formula_exposes_infeasible_orders",
+   "time": 0.009,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_health_and_meta",
+   "time": 0.053,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_scenario_preview_lists_orders",
+   "time": 0.022,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_plan_with_ortools_returns_a_valid_solution",
+   "time": 3.02,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_plan_with_neural_engine",
+   "time": 0.119,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_compare_returns_one_row_per_engine",
+   "time": 0.022,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_unknown_engine_and_bad_values_are_rejected",
+   "time": 0.017,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_static_frontend_is_served",
+   "time": 0.127,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_roads_endpoint_reports_service_errors",
+   "time": 0.007,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_roads_endpoint_validates_input",
+   "time": 0.007,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_custom_orders_roundtrip",
+   "time": 0.081,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_import_reports_errors_with_line_numbers",
+   "time": 0.009,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_import_accepts_province_name_as_destination",
+   "time": 0.007,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_api",
+   "name": "test_auto_engine_picks_the_cheapest_plan",
+   "time": 3.232,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_database",
+   "name": "test_database_is_spain_only",
+   "time": 0.003,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_database",
+   "name": "test_one_hub_per_provincial_capital",
+   "time": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_database",
+   "name": "test_destinations_inside_peninsular_bounding_box",
+   "time": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_database",
+   "name": "test_orders_match_the_statement_volume",
+   "time": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "tests.integration.test_database",
+   "name": "test_referential_integrity",
+   "time": 0.006,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_trip_schedule_distance_and_time",
+   "time": 0.006,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_departure_waits_for_the_slowest_order",
+   "time": 0.004,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_overloaded_trip_is_flagged",
+   "time": 0.004,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_validate_detects_missing_orders",
+   "time": 0.005,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_truck_is_reused_after_returning",
+   "time": 0.005,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_simultaneous_trips_need_separate_trucks",
+   "time": 0.005,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_allowed_delay_reduces_the_fleet",
+   "time": 0.004,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_summary_reports_full_on_time_delivery",
+   "time": 0.004,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_model_chooses_waiting_only_when_it_saves_trucks",
+   "time": 0.005,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_fuel",
+   "name": "test_parse_price_uses_median_and_comma_decimals",
+   "time": 0.001,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_fuel",
+   "name": "test_parse_price_rejects_empty_response",
+   "time": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_fuel",
+   "name": "test_cost_per_km_follows_the_diesel_price",
+   "time": 0.001,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_fuel",
+   "name": "test_falls_back_to_reference_price_without_data",
+   "time": 0.013,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_instance",
+   "name": "test_haversine_mataro_madrid",
+   "time": 0.001,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_instance",
+   "name": "test_distance_matrix_is_symmetric_with_zero_diagonal",
+   "time": 0.005,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_instance",
+   "name": "test_just_in_time_deadline_counts_shelf_life_from_dispatch",
+   "time": 0.005,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_instance",
+   "name": "test_freshness_ratio_shrinks_the_deadline",
+   "time": 0.004,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_instance",
+   "name": "test_literal_formula_rejects_orders_that_expire_before_manufacturing_ends",
+   "time": 0.004,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_instance",
+   "name": "test_order_larger_than_truck_is_rejected",
+   "time": 0.004,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_instance",
+   "name": "test_refrigerated_fleet_uses_three_compartments",
+   "time": 0.006,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_mixed_fleet",
+   "name": "test_layout_follows_the_demand_mix",
+   "time": 0.001,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_mixed_fleet",
+   "name": "test_layout_is_sized_for_the_orders_that_need_cold",
+   "time": 0.007,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_mixed_fleet",
+   "name": "test_large_ambient_order_is_served_by_a_conventional_truck",
+   "time": 0.005,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_mixed_fleet",
+   "name": "test_trip_kinds_drive_cost_and_fleet",
+   "time": 0.004,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_mixed_fleet",
+   "name": "test_every_engine_returns_valid_mixed_plans",
+   "time": 2.006,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_mixed_fleet",
+   "name": "test_ortools_groups_plain_orders_to_save_refrigeration",
+   "time": 3.006,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_roads",
+   "name": "test_payload_keeps_totals_and_waypoints",
+   "time": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_roads",
+   "name": "test_payload_speed_is_consistent_with_annotations",
+   "time": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_roads",
+   "name": "test_simplification_reduces_points",
+   "time": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_roads",
+   "name": "test_road_route_uses_cache",
+   "time": 0.02,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_roads",
+   "name": "test_speed_is_capped_by_road_type",
+   "time": 0.001,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_solvers",
+   "name": "test_builder_features_include_the_depot_candidate",
+   "time": 0.006,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_solvers",
+   "name": "test_candidates_respect_capacity",
+   "time": 0.001,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_solvers",
+   "name": "test_every_engine_serves_each_order_exactly_once[single]",
+   "time": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_solvers",
+   "name": "test_every_engine_serves_each_order_exactly_once[nearest]",
+   "time": 0.006,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_solvers",
+   "name": "test_every_engine_serves_each_order_exactly_once[ortools]",
+   "time": 3.015,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_solvers",
+   "name": "test_neural_engine_is_valid_and_close_to_baseline",
+   "time": 0.057,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_solvers",
+   "name": "test_consolidating_beats_one_truck_per_order",
+   "time": 0.008,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_solvers",
+   "name": "test_numpy_mlp_roundtrip",
+   "time": 0.066,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_solvers",
+   "name": "test_nearest_scorer_never_prefers_the_depot",
+   "time": 0.003,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_training_data",
+   "name": "test_pools_split_ambient_only_orders_from_cold_ones",
+   "time": 0.047,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_training_data",
+   "name": "test_sample_orders_has_requested_size_and_varies_the_mix",
+   "time": 0.013,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_training_data",
+   "name": "test_sample_instance_is_reproducible_and_inside_the_size_range",
+   "time": 0.018,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_training_data",
+   "name": "test_pad_groups_buckets_by_candidate_count",
+   "time": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_training_data",
+   "name": "test_training_reduces_the_loss_on_a_learnable_toy_problem",
+   "time": 4.633,
+   "status": "passed"
+  }
+ ],
+ "coverage_total": 89.52536824877251,
+ "coverage_modules": {
+  "src/__init__.py": 100.0,
+  "src/api.py": 87.5,
+  "src/config.py": 100.0,
+  "src/evaluation.py": 99.03846153846153,
+  "src/fuel.py": 81.53846153846153,
+  "src/instance.py": 96.63865546218487,
+  "src/ml/__init__.py": 100.0,
+  "src/ml/data.py": 59.74025974025974,
+  "src/ml/training.py": 82.0,
+  "src/orders_import.py": 84.92063492063492,
+  "src/repository.py": 100.0,
+  "src/roads.py": 79.27927927927928,
+  "src/service.py": 100.0,
+  "src/solvers/__init__.py": 90.625,
+  "src/solvers/builder.py": 100.0,
+  "src/solvers/neural.py": 98.24561403508773,
+  "src/solvers/ortools_solver.py": 93.02325581395348
+ }
+}
