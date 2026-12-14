@@ -42,7 +42,7 @@ pip install -r requirements.txt
 python run.py
 ```
 
-Abre <http://127.0.0.1:8000>. La base de datos (`data/ia_delivery.db`) y los pesos de la red neuronal
+Abre <http://127.0.0.1:8000>. La base de datos (`data/clean/ia_delivery.db`) y los pesos de la red neuronal
 (`models/neural_policy.npz`) ya están en el repositorio.
 
 ### Regenerar la base de datos
@@ -61,8 +61,8 @@ producto (`PRODUCT_FAMILY_CLASS` en `src/config.py`).
 
 ```powershell
 python scripts/make_test_database.py
-python scripts/build_database.py data/BDIADelivery_prueba_500_mitad_frio.sql data/prueba.db
-$env:DB_PATH = "data/prueba.db"; python run.py
+python scripts/build_database.py data/clean/BDIADelivery_prueba_500_mitad_frio.sql data/clean/prueba.db
+$env:DB_PATH = "data/clean/prueba.db"; python run.py
 ```
 
 Genera un volcado con el mismo esquema que el de los profesores: 500 pedidos, 250 solo con producto ambiente y 250 solo con frío.

@@ -20,10 +20,11 @@ def load_dotenv(path: Path) -> None:
 
 load_dotenv(BASE_DIR / ".env")
 DATA_DIR = BASE_DIR / "data"
+CLEAN_DIR = DATA_DIR / "clean"
 RAW_SQL_PATH = DATA_DIR / "raw" / "BDIADelivery_MySQL.sql"
-DB_PATH = Path(os.getenv("DB_PATH", DATA_DIR / "ia_delivery.db"))
+DB_PATH = Path(os.getenv("DB_PATH", CLEAN_DIR / "ia_delivery.db"))
 # Writable folder for the road and fuel-price caches (set CACHE_DIR to a mounted volume when deploying)
-CACHE_DIR = Path(os.getenv("CACHE_DIR", DATA_DIR))
+CACHE_DIR = Path(os.getenv("CACHE_DIR", CLEAN_DIR))
 MODELS_DIR = BASE_DIR / "models"
 NEURAL_WEIGHTS_PATH = MODELS_DIR / "neural_policy.npz"
 TRAINING_REPORT_PATH = MODELS_DIR / "training_report.json"

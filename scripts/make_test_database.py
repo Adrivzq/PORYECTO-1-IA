@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.build_database import family_of, parse_table, random_quantity  # noqa: E402
 from src.config import PRODUCT_FAMILY_CLASS, RAW_SQL_PATH  # noqa: E402
 
-OUT_SQL = Path(__file__).resolve().parents[1] / "data" / "BDIADelivery_prueba_500_mitad_frio.sql"
+OUT_SQL = Path(__file__).resolve().parents[1] / "data" / "clean" / "BDIADelivery_prueba_500_mitad_frio.sql"
 OUT_CSV = OUT_SQL.with_suffix(".csv")
 
 

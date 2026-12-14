@@ -8,7 +8,7 @@ COPY run.py .
 COPY src ./src
 COPY web ./web
 COPY models ./models
-COPY data/ia_delivery.db ./data/ia_delivery.db
+COPY data/clean/ia_delivery.db ./data/clean/ia_delivery.db
 
 ENV HOST=0.0.0.0 PORT=8000
 EXPOSE 8000

@@ -23,7 +23,7 @@ def save_stress_plan() -> None:
         request = urllib.request.Request(URL + path, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
         return json.load(urllib.request.urlopen(request, timeout=900))
 
-    orders = post("/api/import", {"csv": (ROOT / "data" / "BDIADelivery_prueba_500_mitad_frio.csv").read_text(encoding="utf-8-sig")})["orders"]
+    orders = post("/api/import", {"csv": (ROOT / "data" / "clean" / "BDIADelivery_prueba_500_mitad_frio.csv").read_text(encoding="utf-8-sig")})["orders"]
     plan = post("/api/plan", {"engine": "ortools", "n_orders": 500, "time_limit_s": 15, "orders": orders})
     slim = {"kpis": {k: v for k, v in plan["kpis"].items() if not isinstance(v, (list, dict))},
             "routes": [{"truck": r["truck"], "kind": r["truck_type"], "start": r["depart_h"], "duration": r["duration_h"]} for r in plan["routes"]]}

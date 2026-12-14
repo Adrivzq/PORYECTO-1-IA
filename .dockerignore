@@ -6,8 +6,8 @@ docs
 tests
 scripts
 data/raw
-data/road_cache.db
-data/fuel_cache.json
-data/prueba.db
-data/BDIADelivery_prueba_500_mitad_frio.*
+data/clean/road_cache.db
+data/clean/fuel_cache.json
+data/clean/prueba.db
+data/clean/BDIADelivery_prueba_500_mitad_frio.*
 models/*.pkl
