@@ -74,3 +74,9 @@ def test_model_chooses_waiting_only_when_it_saves_trucks(tiny_instance):
     far = trip_schedule(tiny_instance, [1])
     far.earliest_departure, far.latest_departure = 500.0, 501.0
     assert choose_delay(tiny_instance, [first, far]) == 0
+
+
+@pytest.mark.unit
+def test_trucks_running_at_once_never_exceed_the_fleet(tiny_instance):
+    stats = summarize(tiny_instance, [[1], [2], [3], [4]], max_delay_h=None)
+    assert stats["peak_fleet"] <= stats["fleet"]

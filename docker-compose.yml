@@ -1,0 +1,17 @@
+services:
+  ia-delivery:
+    build: .
+    image: ia-delivery:1.0
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8000"
+      CACHE_DIR: /app/cache
+      # OSRM_URL: http://osrm:5000/route/v1/driving/   # self-hosted routing server (recommended for production)
+    volumes:
+      - road-cache:/app/cache
+    restart: unless-stopped
+
+volumes:
+  road-cache:

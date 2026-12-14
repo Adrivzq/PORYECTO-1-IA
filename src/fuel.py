@@ -7,10 +7,10 @@ import time
 import urllib.request
 from datetime import datetime
 
-from .config import DATA_DIR, FUEL_L_PER_KM, FUEL_REFERENCE_PRICE, NON_FUEL_COST_PER_KM
+from .config import CACHE_DIR, FUEL_L_PER_KM, FUEL_REFERENCE_PRICE, NON_FUEL_COST_PER_KM
 
 FUEL_URL = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"
-FUEL_CACHE_PATH = DATA_DIR / "fuel_cache.json"
+FUEL_CACHE_PATH = CACHE_DIR / "fuel_cache.json"
 SOURCE = "Ministerio para la Transición Ecológica (precios de carburantes)"
 REFRESH_AFTER_S = 6 * 3600
 RETRY_AFTER_S = 600
@@ -50,6 +50,7 @@ def _download() -> None:
         date = str(payload.get("Fecha", ""))[:10] or datetime.now().strftime("%d/%m/%Y")
         with _lock:
             _state.update(price=price, date=date, fetched=time.time(), failed=0.0)
+        FUEL_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
         FUEL_CACHE_PATH.write_text(json.dumps({"price": price, "date": date, "fetched": time.time()}), encoding="utf-8")
     except Exception:  # the public service is sometimes unavailable: keep the last known price
         with _lock:

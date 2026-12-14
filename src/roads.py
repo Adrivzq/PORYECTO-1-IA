@@ -3,6 +3,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import json
+import os
 import sqlite3
 import threading
 import time
@@ -11,10 +12,11 @@ import urllib.request
 
 import numpy as np
 
-from .config import DATA_DIR
+from .config import CACHE_DIR
 
-ROAD_CACHE_PATH = DATA_DIR / "road_cache.db"
-OSRM_URL = "https://router.project-osrm.org/route/v1/driving/"
+ROAD_CACHE_PATH = CACHE_DIR / "road_cache.db"
+# Routing server (public demo by default; point OSRM_URL to a self-hosted OSRM for production use)
+OSRM_URL = os.getenv("OSRM_URL", "https://router.project-osrm.org/route/v1/driving/").rstrip("/") + "/"
 USER_AGENT = "school-route-planner/1.0"
 MIN_INTERVAL_S = 1.05  # public demo server fair-use limit
 SIMPLIFY_TOLERANCE_DEG = 0.0004  # about 40 m
@@ -34,6 +36,7 @@ class RoadServiceError(RuntimeError):
 
 
 def _connect() -> sqlite3.Connection:
+    ROAD_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(ROAD_CACHE_PATH)
     conn.execute("CREATE TABLE IF NOT EXISTS roads (key TEXT PRIMARY KEY, payload TEXT NOT NULL)")
     return conn

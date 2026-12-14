@@ -611,7 +611,7 @@ def build() -> None:
         "En todos los tamaños el 100 % de las entregas llega a tiempo.",
     ])
     d.h2("9.2 Flota mínima e inversión")
-    d.p(f"Con 500 pedidos, OR-Tools necesita **{o500['fleet']} camiones** (pico de {o500['peak_fleet']} circulando a la vez) y una inversión estimada de **{fmt(o500['investment'])} €** "
+    d.p(f"Con 500 pedidos, OR-Tools necesita **{o500['fleet']} camiones** y una inversión estimada de **{fmt(o500['investment'])} €** "
         f"(95.000 € por camión, +25 % si es frigorífico), con las esperas de salida elegidas por el modelo. El plan sin consolidar requeriría {s500['fleet']} camiones.")
     d.h2("9.3 Efecto del frío")
     rf = BENCH["refrigeration"]
@@ -674,7 +674,7 @@ def build() -> None:
     ], widths=[3.2, 1.8, 7.0, 4.6], caption="Guion del vídeo (≈ 8 minutos).", font=8.8)
     d.h1("Anexo B. Trazabilidad con la rúbrica")
     d.table(["Evidencia de la rúbrica", "Cómo se cubre", "Dónde"], [
-        ["Requisitos funcionales y no funcionales", "16 RF y 10 RNF con prioridad y verificación", "Apartado 2"],
+        ["Requisitos funcionales y no funcionales", "20 RF y 10 RNF con prioridad y verificación", "Apartado 2"],
         ["Casos de uso y escenarios de usuario", "9 casos de uso, 3 especificaciones y 5 escenarios con capturas", "Apartado 3"],
         ["Diagramas de arquitectura", "Capas, flujo, modelo de datos, pipeline y red neuronal", "Apartados 4–7"],
         ["Especificaciones técnicas y de implementación", "Formulación, motores, API, frontend, decisiones justificadas", "Apartados 5–7"],

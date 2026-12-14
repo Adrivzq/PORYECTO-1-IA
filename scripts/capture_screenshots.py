@@ -7,6 +7,7 @@ from playwright.sync_api import Page, sync_playwright
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "screenshots"
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
+ONLY = sys.argv[2:]  # optional name prefixes, e.g. "04" to refresh a single screenshot
 ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 
 
@@ -35,6 +36,8 @@ def wait_results(page: Page) -> None:
 
 
 def shot(page: Page, name: str) -> None:
+    if ONLY and not name.startswith(tuple(ONLY)):
+        return
     page.screenshot(path=str(OUT / name), timeout=180000)
     print("saved", name)
 

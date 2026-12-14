@@ -3,61 +3,61 @@
   {
    "file": "tests.acceptance.test_statement_scenarios",
    "name": "test_every_order_goes_in_a_single_vehicle_before_expiring",
-   "time": 8.147,
+   "time": 8.16,
    "status": "passed"
   },
   {
    "file": "tests.acceptance.test_statement_scenarios",
    "name": "test_strict_freshness_still_delivers_on_time_with_more_resources",
-   "time": 0.038,
+   "time": 0.051,
    "status": "passed"
   },
   {
    "file": "tests.acceptance.test_statement_scenarios",
    "name": "test_refrigerated_compartments_are_never_exceeded",
-   "time": 0.019,
+   "time": 0.022,
    "status": "passed"
   },
   {
    "file": "tests.acceptance.test_statement_scenarios",
    "name": "test_full_scale_scenario_of_500_orders_with_the_neural_engine",
-   "time": 9.033,
+   "time": 9.481,
    "status": "passed"
   },
   {
    "file": "tests.acceptance.test_statement_scenarios",
    "name": "test_literal_statement_formula_exposes_infeasible_orders",
-   "time": 0.009,
+   "time": 0.012,
    "status": "passed"
   },
   {
    "file": "tests.integration.test_api",
    "name": "test_health_and_meta",
-   "time": 0.053,
+   "time": 0.082,
    "status": "passed"
   },
   {
    "file": "tests.integration.test_api",
    "name": "test_scenario_preview_lists_orders",
-   "time": 0.022,
+   "time": 0.033,
    "status": "passed"
   },
   {
    "file": "tests.integration.test_api",
    "name": "test_plan_with_ortools_returns_a_valid_solution",
-   "time": 3.02,
+   "time": 3.025,
    "status": "passed"
   },
   {
    "file": "tests.integration.test_api",
    "name": "test_plan_with_neural_engine",
-   "time": 0.119,
+   "time": 0.126,
    "status": "passed"
   },
   {
    "file": "tests.integration.test_api",
    "name": "test_compare_returns_one_row_per_engine",
-   "time": 0.022,
+   "time": 0.021,
    "status": "passed"
   },
   {
@@ -69,7 +69,7 @@
   {
    "file": "tests.integration.test_api",
    "name": "test_static_frontend_is_served",
-   "time": 0.127,
+   "time": 0.096,
    "status": "passed"
   },
   {
@@ -81,13 +81,13 @@
   {
    "file": "tests.integration.test_api",
    "name": "test_roads_endpoint_validates_input",
-   "time": 0.007,
+   "time": 0.006,
    "status": "passed"
   },
   {
    "file": "tests.integration.test_api",
    "name": "test_custom_orders_roundtrip",
-   "time": 0.081,
+   "time": 0.083,
    "status": "passed"
   },
   {
@@ -105,7 +105,7 @@
   {
    "file": "tests.integration.test_api",
    "name": "test_auto_engine_picks_the_cheapest_plan",
-   "time": 3.232,
+   "time": 3.254,
    "status": "passed"
   },
   {
@@ -139,9 +139,27 @@
    "status": "passed"
   },
   {
+   "file": "tests.unit.test_config",
+   "name": "test_load_dotenv_reads_values_without_overriding_the_environment",
+   "time": 0.019,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_config",
+   "name": "test_missing_env_file_is_ignored",
+   "time": 0.003,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_config",
+   "name": "test_osrm_url_can_be_overridden_and_always_ends_with_a_slash",
+   "time": 0.005,
+   "status": "passed"
+  },
+  {
    "file": "tests.unit.test_evaluation",
    "name": "test_trip_schedule_distance_and_time",
-   "time": 0.006,
+   "time": 0.007,
    "status": "passed"
   },
   {
@@ -159,19 +177,19 @@
   {
    "file": "tests.unit.test_evaluation",
    "name": "test_validate_detects_missing_orders",
-   "time": 0.005,
+   "time": 0.004,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_evaluation",
    "name": "test_truck_is_reused_after_returning",
-   "time": 0.005,
+   "time": 0.004,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_evaluation",
    "name": "test_simultaneous_trips_need_separate_trucks",
-   "time": 0.005,
+   "time": 0.004,
    "status": "passed"
   },
   {
@@ -193,6 +211,12 @@
    "status": "passed"
   },
   {
+   "file": "tests.unit.test_evaluation",
+   "name": "test_trucks_running_at_once_never_exceed_the_fleet",
+   "time": 0.004,
+   "status": "passed"
+  },
+  {
    "file": "tests.unit.test_fuel",
    "name": "test_parse_price_uses_median_and_comma_decimals",
    "time": 0.001,
@@ -207,13 +231,13 @@
   {
    "file": "tests.unit.test_fuel",
    "name": "test_cost_per_km_follows_the_diesel_price",
-   "time": 0.001,
+   "time": 0.002,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_fuel",
    "name": "test_falls_back_to_reference_price_without_data",
-   "time": 0.013,
+   "time": 0.003,
    "status": "passed"
   },
   {
@@ -231,7 +255,7 @@
   {
    "file": "tests.unit.test_instance",
    "name": "test_just_in_time_deadline_counts_shelf_life_from_dispatch",
-   "time": 0.005,
+   "time": 0.004,
    "status": "passed"
   },
   {
@@ -273,7 +297,7 @@
   {
    "file": "tests.unit.test_mixed_fleet",
    "name": "test_large_ambient_order_is_served_by_a_conventional_truck",
-   "time": 0.005,
+   "time": 0.004,
    "status": "passed"
   },
   {
@@ -315,13 +339,13 @@
   {
    "file": "tests.unit.test_roads",
    "name": "test_road_route_uses_cache",
-   "time": 0.02,
+   "time": 0.015,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_roads",
    "name": "test_speed_is_capped_by_road_type",
-   "time": 0.001,
+   "time": 0.002,
    "status": "passed"
   },
   {
@@ -345,84 +369,84 @@
   {
    "file": "tests.unit.test_solvers",
    "name": "test_every_engine_serves_each_order_exactly_once[nearest]",
-   "time": 0.006,
+   "time": 0.007,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_solvers",
    "name": "test_every_engine_serves_each_order_exactly_once[ortools]",
-   "time": 3.015,
+   "time": 3.005,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_solvers",
    "name": "test_neural_engine_is_valid_and_close_to_baseline",
-   "time": 0.057,
+   "time": 0.058,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_solvers",
    "name": "test_consolidating_beats_one_truck_per_order",
-   "time": 0.008,
+   "time": 0.009,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_solvers",
    "name": "test_numpy_mlp_roundtrip",
-   "time": 0.066,
+   "time": 0.013,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_solvers",
    "name": "test_nearest_scorer_never_prefers_the_depot",
-   "time": 0.003,
-   "status": "passed"
-  },
-  {
-   "file": "tests.unit.test_training_data",
-   "name": "test_pools_split_ambient_only_orders_from_cold_ones",
-   "time": 0.047,
-   "status": "passed"
-  },
-  {
-   "file": "tests.unit.test_training_data",
-   "name": "test_sample_orders_has_requested_size_and_varies_the_mix",
-   "time": 0.013,
-   "status": "passed"
-  },
-  {
-   "file": "tests.unit.test_training_data",
-   "name": "test_sample_instance_is_reproducible_and_inside_the_size_range",
-   "time": 0.018,
-   "status": "passed"
-  },
-  {
-   "file": "tests.unit.test_training_data",
-   "name": "test_pad_groups_buckets_by_candidate_count",
    "time": 0.002,
    "status": "passed"
   },
   {
    "file": "tests.unit.test_training_data",
+   "name": "test_pools_split_ambient_only_orders_from_cold_ones",
+   "time": 0.072,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_training_data",
+   "name": "test_sample_orders_has_requested_size_and_varies_the_mix",
+   "time": 0.014,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_training_data",
+   "name": "test_sample_instance_is_reproducible_and_inside_the_size_range",
+   "time": 0.022,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_training_data",
+   "name": "test_pad_groups_buckets_by_candidate_count",
+   "time": 0.01,
+   "status": "passed"
+  },
+  {
+   "file": "tests.unit.test_training_data",
    "name": "test_training_reduces_the_loss_on_a_learnable_toy_problem",
-   "time": 4.633,
+   "time": 5.0,
    "status": "passed"
   }
  ],
- "coverage_total": 89.52536824877251,
+ "coverage_total": 89.55465587044534,
  "coverage_modules": {
   "src/__init__.py": 100.0,
   "src/api.py": 87.5,
   "src/config.py": 100.0,
   "src/evaluation.py": 99.03846153846153,
-  "src/fuel.py": 81.53846153846153,
+  "src/fuel.py": 80.3030303030303,
   "src/instance.py": 96.63865546218487,
   "src/ml/__init__.py": 100.0,
   "src/ml/data.py": 59.74025974025974,
   "src/ml/training.py": 82.0,
   "src/orders_import.py": 84.92063492063492,
   "src/repository.py": 100.0,
-  "src/roads.py": 79.27927927927928,
+  "src/roads.py": 79.64601769911505,
   "src/service.py": 100.0,
   "src/solvers/__init__.py": 90.625,
   "src/solvers/builder.py": 100.0,

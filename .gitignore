@@ -43,3 +43,7 @@ data/fuel_cache.json
 models/labelled_scenarios.pkl
 models/labelled_partial.pkl
 models/mlp_checkpoints.pkl
+
+# Video work files (screenshots, narration, frames)
+docs/video/assets/
+docs/video/_work/

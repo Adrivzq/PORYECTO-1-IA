@@ -65,8 +65,20 @@ def add_field(paragraph, instruction: str) -> None:
         run._r.append(node)
 
 
+LABELS = {
+    "es": {"table": "Tabla", "figure": "Figura", "page": "Página ", "toc": "Índice",
+           "toc_hint": "El índice se actualiza al abrir el documento en Word (Referencias → Actualizar tabla).",
+           "author": "Equipo Proyecto 1 - IA & Big Data"},
+    "en": {"table": "Table", "figure": "Figure", "page": "Page ", "toc": "Contents",
+           "toc_hint": "The table of contents updates when the document is opened in Word (References → Update table).",
+           "author": "Project 1 team - AI & Big Data"},
+}
+
+
 class Doc:
-    def __init__(self, title: str, header_text: str):
+    def __init__(self, title: str, header_text: str, lang: str = "es"):
+        self.lang = lang
+        self.labels = LABELS[lang]
         self.doc = Document()
         self.figure_no = 0
         self.table_no = 0
@@ -82,7 +94,7 @@ class Doc:
         header.runs[0].font.color.rgb = GRAY
         footer = section.footer.paragraphs[0]
         footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        run = footer.add_run("Página ")
+        run = footer.add_run(self.labels["page"])
         run.font.size = Pt(8.5)
         run.font.color.rgb = GRAY
         add_field(footer, "PAGE")
@@ -91,7 +103,7 @@ class Doc:
         update.set(qn("w:val"), "true")
         settings.append(update)
         self.doc.core_properties.title = title
-        self.doc.core_properties.author = "Equipo Proyecto 1 - IA & Big Data"
+        self.doc.core_properties.author = self.labels["author"]
 
     def _styles(self) -> None:
         styles = self.doc.styles
@@ -185,7 +197,7 @@ class Doc:
     def table(self, headers, rows, widths=None, caption=None, font=9, header_fill="0EA5A4", align_right=()) -> None:
         if caption:
             self.table_no += 1
-            self._caption(f"Tabla {self.table_no}. {caption}", before=True)
+            self._caption(f"{self.labels['table']} {self.table_no}. {caption}", before=True)
         table = self.doc.add_table(rows=1, cols=len(headers))
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
         table.autofit = False
@@ -238,17 +250,17 @@ class Doc:
         paragraph.add_run().add_picture(str(path), width=Cm(width_cm or self.width_cm))
         caption_p = self.doc.add_paragraph()
         caption_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = caption_p.add_run(f"Figura {self.figure_no}. {caption}")
+        run = caption_p.add_run(f"{self.labels['figure']} {self.figure_no}. {caption}")
         run.italic = True
         run.font.size = Pt(9)
         run.font.color.rgb = GRAY
         caption_p.paragraph_format.space_after = Pt(10)
 
     def toc(self) -> None:
-        self.p("Índice", bold=True, size=20, color=TEAL)
+        self.p(self.labels["toc"], bold=True, size=20, color=TEAL)
         paragraph = self.doc.add_paragraph()
         add_field(paragraph, 'TOC \\o "1-2" \\h \\z \\u')
-        self.p("El índice se actualiza al abrir el documento en Word (Referencias → Actualizar tabla).",
+        self.p(self.labels["toc_hint"],
                italic=True, size=8.5, color=GRAY)
 
     def cover(self, kicker: str, title: str, subtitle: str, meta: list) -> None:

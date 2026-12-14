@@ -27,8 +27,9 @@ simulación de los camiones en circulación.
 | Flota | El modelo decide cuántos camiones hacen falta y cómo repartir la carga; el coste por km se calcula solo con el precio del gasóleo (Ministerio para la Transición Ecológica); capacidad y velocidad media constantes, límites de circulación de 90 km/h (autovía y autopista) y 80 km/h (convencional), **flota mixta decidida por el modelo**: camiones frigoríficos de 3 compartimentos (ambiente / refrigerado / congelado, dimensionados según la mezcla de productos) solo para los viajes con frío y camiones convencionales para el resto |
 | Caducidad | Fecha de caducidad del pedido = la del producto que antes caduca. Exigencia de frescura configurable |
 | Interfaz | Mapa a pantalla completa, rutas sobre carreteras reales (OSRM) coloreadas por velocidad de circulación, mapa realista (OpenStreetMap), simulación de los camiones sobre la carretera, simulación temporal, diagrama de flota, comparador de motores e informe del modelo |
-| Calidad | 68 pruebas automáticas (unitarias, integración y aceptación) |
-| Documentación | `docs/Memoria_Proyecto1.docx` y `docs/Manual_Usuario.docx` |
+| Calidad | 72 pruebas automáticas (unitarias, integración y aceptación) |
+| Documentación | Español: `docs/Memoria_Proyecto1.docx` y `docs/Manual_Usuario.docx` · English: `docs/Project_Report_EN.docx`, `docs/User_Manual_EN.docx` y `docs/Installation_and_Deployment_Guide_EN.docx` |
+| Vídeo | `docs/video/` (demo de ~3,5 min: recorrido comercial + casos de uso, pruebas y funcionamiento interno; versiones EN y ES con subtítulos) |
 
 ## Puesta en marcha
 
@@ -91,6 +92,26 @@ candidatos, optimizador Adam, tasa de aprendizaje adaptativa y parada temprana, 
 ```powershell
 python -m pytest
 ```
+
+### Configuración y despliegue
+
+La aplicación lee variables de entorno (o un fichero `.env`, ver `.env.example`): `HOST`, `PORT`, `DB_PATH`,
+`CACHE_DIR` (cachés de carreteras y precio del gasóleo) y `OSRM_URL` (servidor de rutas propio en lugar del público).
+Para varios usuarios: `uvicorn src.api:app --host 0.0.0.0 --port 8000 --workers 4`. Hay un `Dockerfile` y un
+`docker-compose.yml` (`docker compose up --build`), **no probados** porque en la máquina de desarrollo no hay Docker.
+La guía completa (servicio systemd/Windows, nginx con HTTPS, solución de problemas) está en
+`docs/Installation_and_Deployment_Guide_EN.docx`.
+
+### Vídeo de la demo
+
+```powershell
+python scripts/capture_video_assets.py http://127.0.0.1:8000 docs/video/assets   # con el servidor en marcha
+python scripts/run_tests_report.py                                              # resultados reales para la escena de pruebas
+python scripts/make_video.py --lang en --assets docs/video/assets               # o --lang es
+```
+
+Dibuja los fotogramas con Pillow a partir de las capturas reales, las figuras y los resultados del benchmark y de las
+pruebas, sintetiza la voz con el motor de voz de Windows (SAPI) y codifica con ffmpeg (`pip install imageio-ffmpeg` si no lo tienes).
 
 ## Cómo funciona
 

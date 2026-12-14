@@ -1,0 +1,239 @@
+1
+00:00:00,650 --> 00:00:02,256
+La comida fresca caduca.
+
+2
+00:00:02,256 --> 00:00:06,607
+Tu plan de reparto tiene que respetarlo y, aun así, salir barato.
+
+3
+00:00:06,607 --> 00:00:07,946
+Esto es IA Delivery.
+
+4
+00:00:08,546 --> 00:00:08,995
+Cada día,
+
+5
+00:00:08,995 --> 00:00:14,937
+un productor de alimentos de Mataró entrega cientos de pedidos perecederos en más de mil quinientos destinos de España.
+
+6
+00:00:14,937 --> 00:00:18,182
+Cada pedido tiene su reloj de caducidad y algunos necesitan frío.
+
+7
+00:00:18,182 --> 00:00:20,529
+Planificarlo a mano supone demasiados camiones,
+
+8
+00:00:20,529 --> 00:00:23,175
+combustible desperdiciado y producto que llega tarde.
+
+9
+00:00:23,775 --> 00:00:25,712
+IA Delivery lo resuelve en segundos.
+
+10
+00:00:25,712 --> 00:00:30,447
+Eliges los pedidos, pulsas Calcular rutas y el planificador decide qué camión lleva qué,
+
+11
+00:00:30,447 --> 00:00:31,900
+en qué orden y cuándo sale.
+
+12
+00:00:32,500 --> 00:00:35,442
+Las rutas siguen carreteras reales, coloreadas por velocidad,
+
+13
+00:00:35,442 --> 00:00:40,893
+y los camiones nunca superan los noventa kilómetros por hora en autovía ni los ochenta en carretera convencional.
+
+14
+00:00:40,893 --> 00:00:44,799
+Pulsa una ruta para ver cada parada, su hora de llegada y la vida útil que queda.
+
+15
+00:00:45,399 --> 00:00:49,800
+También responde a la gran pregunta de inversión: ¿cuántos camiones hay que comprar?
+
+16
+00:00:49,800 --> 00:00:53,572
+El diagrama de flota reutiliza cada camión en cuanto vuelve a la planta.
+
+17
+00:00:53,572 --> 00:00:56,138
+Aquí, siete camiones hacen el trabajo de catorce.
+
+18
+00:00:56,738 --> 00:00:57,793
+La flota es mixta.
+
+19
+00:00:57,793 --> 00:01:03,063
+Los camiones frigoríficos, con tres compartimentos para ambiente, refrigerado y congelado,
+
+20
+00:01:03,063 --> 00:01:05,640
+solo salen en los viajes que necesitan frío.
+
+21
+00:01:05,640 --> 00:01:08,861
+El resto viaja en camiones convencionales, más baratos.
+
+22
+00:01:09,461 --> 00:01:12,431
+Pulsa reproducir y mira cómo los camiones recorren sus rutas,
+
+23
+00:01:12,431 --> 00:01:14,963
+hasta treinta y seis horas de operación por segundo.
+
+24
+00:01:15,961 --> 00:01:20,112
+Compara los motores uno junto a otro: Google OR-Tools, nuestra propia red neuronal,
+
+25
+00:01:20,112 --> 00:01:23,964
+una heurística de vecino más próximo y la referencia de un camión por pedido.
+
+26
+00:01:23,964 --> 00:01:28,065
+La red neuronal queda a un tres por ciento del mejor plan en unos cuatro segundos.
+
+27
+00:01:28,665 --> 00:01:30,999
+El resultado, en un día típico de cien pedidos:
+
+28
+00:01:30,999 --> 00:01:35,219
+el coste de transporte baja de ciento noventa y nueve mil euros a sesenta y ocho mil.
+
+29
+00:01:35,219 --> 00:01:38,894
+La flota se reduce a la mitad y todos los pedidos llegan antes de caducar.
+
+30
+00:01:39,494 --> 00:01:40,439
+IA Delivery.
+
+31
+00:01:40,439 --> 00:01:43,669
+Entregas frescas, rutas más inteligentes.
+
+32
+00:01:44,269 --> 00:01:48,394
+Segunda parte: casos de uso, pruebas y cómo funciona por dentro.
+
+33
+00:01:48,994 --> 00:01:50,921
+Caso de uso uno: el plan diario.
+
+34
+00:01:50,921 --> 00:01:56,402
+Cien pedidos y diez segundos de OR-Tools: treinta y un viajes, siete camiones frigoríficos,
+
+35
+00:01:56,402 --> 00:01:59,593
+sesenta y siete mil setecientos euros, todo a tiempo.
+
+36
+00:02:00,193 --> 00:02:05,209
+Caso de uso dos: un cliente exigente que solo acepta consumir el veinte por ciento de la vida útil.
+
+37
+00:02:05,209 --> 00:02:09,718
+La red neuronal necesita trece camiones en lugar de ocho y cuesta un doce por ciento más,
+
+38
+00:02:09,718 --> 00:02:10,427
+todo a tiempo.
+
+39
+00:02:11,027 --> 00:02:15,237
+Caso de uso tres: una prueba de carga con quinientos pedidos, la mitad con frío.
+
+40
+00:02:15,237 --> 00:02:19,868
+El modelo decide toda la flota mixta y cada plan se valida contra capacidad y caducidad.
+
+41
+00:02:20,468 --> 00:02:22,856
+Caso de uso cuatro: tus propios pedidos.
+
+42
+00:02:22,856 --> 00:02:25,841
+Pega o sube un CSV y el sistema revisa cada línea,
+
+43
+00:02:25,841 --> 00:02:28,885
+te dice exactamente qué falla y planifica el resto.
+
+44
+00:02:29,485 --> 00:02:30,863
+El rendimiento escala bien.
+
+45
+00:02:30,863 --> 00:02:32,701
+De veinticinco a quinientos pedidos,
+
+46
+00:02:32,701 --> 00:02:36,734
+los planes consolidados cuestan alrededor de un tercio de un camión por pedido.
+
+47
+00:02:36,734 --> 00:02:40,716
+La red neuronal responde en unos ocho segundos incluso con quinientos pedidos.
+
+48
+00:02:41,316 --> 00:02:44,792
+Pruebas: 72 pruebas automáticas en tres niveles, unitarias,
+
+49
+00:02:44,792 --> 00:02:48,032
+de integración contra la API y la base de datos reales,
+
+50
+00:02:48,032 --> 00:02:52,862
+y de aceptación con escenarios del enunciado, con un 89,6 por ciento de cobertura.
+
+51
+00:02:53,462 --> 00:02:56,574
+Por dentro, una web estática habla con un back end FastAPI.
+
+52
+00:02:56,574 --> 00:03:01,532
+Planificar es una tubería: cargar pedidos, construir la instancia con sus plazos de caducidad,
+
+53
+00:03:01,532 --> 00:03:04,432
+ejecutar un motor, validar el plan y calcular la flota.
+
+54
+00:03:05,032 --> 00:03:10,724
+Nuestra red neuronal puntúa cada parada candidata con diecisiete características y elige una con un softmax.
+
+55
+00:03:10,724 --> 00:03:14,308
+Aprende por imitación de OR-Tools, sobre mil ochocientos escenarios.
+
+56
+00:03:15,532 --> 00:03:23,512
+Una segunda ronda de entrenamiento subió el acierto con OR-Tools del cincuenta y nueve al sesenta y siete por ciento y bajó la brecha de coste al cuatro coma cuatro.
+
+57
+00:03:23,512 --> 00:03:26,414
+Con honestidad: se acerca al optimizador, pero no lo supera.
+
+58
+00:03:27,014 --> 00:03:30,220
+Todo está abierto: código en GitHub, memoria del proyecto,
+
+59
+00:03:30,220 --> 00:03:33,537
+manual de usuario y guía de instalación en inglés y español.
+
+60
+00:03:33,537 --> 00:03:36,577
+Instálalo en cinco minutos y planifica tu primera ruta.

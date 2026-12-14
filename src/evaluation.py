@@ -133,7 +133,7 @@ def summarize(inst: Instance, routes: list, max_delay_h: float | None = 0.0) -> 
         "trips": len(trips),
         "fleet": fleet,
         "delay_h": float(max_delay_h),
-        "peak_fleet": peak_concurrency([t.earliest_departure for t in trips], trips),
+        "peak_fleet": peak_concurrency(start_of, trips),
         "km": total_km,
         "cost": float(sum(t.km * inst.km_cost(t.kind) for t in trips)),
         "fleet_refrigerated": fleet_by_kind["refrigerated"],

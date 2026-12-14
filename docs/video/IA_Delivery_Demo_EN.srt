@@ -1,0 +1,231 @@
+1
+00:00:00,650 --> 00:00:02,619
+Fresh food has an expiry date.
+
+2
+00:00:02,619 --> 00:00:06,361
+Your delivery plan has to respect it, and still be cheap.
+
+3
+00:00:06,361 --> 00:00:07,673
+This is IA Delivery.
+
+4
+00:00:08,273 --> 00:00:08,819
+Every day,
+
+5
+00:00:08,819 --> 00:00:15,366
+a food producer in Mataró delivers hundreds of perishable orders to more than fifteen hundred destinations across Spain.
+
+6
+00:00:15,366 --> 00:00:18,422
+Each order has its own expiry clock, and some need cold.
+
+7
+00:00:18,422 --> 00:00:22,295
+Planning that by hand means too many trucks, wasted fuel and late food.
+
+8
+00:00:22,895 --> 00:00:24,770
+IA Delivery solves it in seconds.
+
+9
+00:00:24,770 --> 00:00:29,881
+Choose the orders, press Calculate routes, and the planner decides which truck takes what,
+
+10
+00:00:29,881 --> 00:00:31,868
+in which order, and when it leaves.
+
+11
+00:00:32,468 --> 00:00:34,787
+Routes follow real roads, coloured by speed,
+
+12
+00:00:34,787 --> 00:00:39,582
+and trucks never exceed ninety kilometres per hour on motorways or eighty on regular roads.
+
+13
+00:00:39,582 --> 00:00:43,481
+Click a route to see every stop, its arrival time and the shelf life left.
+
+14
+00:00:44,081 --> 00:00:48,484
+It also answers the big investment question: how many trucks do we need to buy?
+
+15
+00:00:48,484 --> 00:00:52,442
+The fleet diagram reuses each truck as soon as it is back at the plant.
+
+16
+00:00:52,442 --> 00:00:54,838
+Here, seven trucks do the work of fourteen.
+
+17
+00:00:55,438 --> 00:00:56,519
+The fleet is mixed.
+
+18
+00:00:56,519 --> 00:01:01,241
+Refrigerated trucks, with three compartments for ambient, chilled and frozen goods,
+
+19
+00:01:01,241 --> 00:01:03,062
+go only on trips that need cold.
+
+20
+00:01:03,062 --> 00:01:06,191
+Everything else travels in cheaper conventional trucks.
+
+21
+00:01:06,791 --> 00:01:11,720
+Press play and watch the trucks drive their routes, up to thirty-six hours of operation per second.
+
+22
+00:01:13,291 --> 00:01:16,941
+Compare engines side by side: Google OR-Tools, our own neural network,
+
+23
+00:01:16,941 --> 00:01:20,486
+a nearest-neighbour heuristic, and the one-truck-per-order baseline.
+
+24
+00:01:20,486 --> 00:01:24,918
+The neural network lands within three percent of the best plan in about four seconds.
+
+25
+00:01:25,518 --> 00:01:28,239
+The result, on a typical day of one hundred orders:
+
+26
+00:01:28,239 --> 00:01:33,199
+transport cost falls from one hundred and ninety-nine thousand euros to sixty-eight thousand.
+
+27
+00:01:33,199 --> 00:01:36,826
+The fleet is cut in half, and every order arrives before it expires.
+
+28
+00:01:37,426 --> 00:01:38,464
+IA Delivery.
+
+29
+00:01:38,464 --> 00:01:41,320
+Fresh deliveries, smarter routes.
+
+30
+00:01:41,920 --> 00:01:45,584
+Part two: use cases, testing, and how it works inside.
+
+31
+00:01:46,184 --> 00:01:48,106
+Use case one: the daily plan.
+
+32
+00:01:48,106 --> 00:01:54,006
+One hundred orders, ten seconds of OR-Tools: thirty-one trips, seven refrigerated trucks,
+
+33
+00:01:54,006 --> 00:01:57,586
+sixty-seven thousand seven hundred euros, all on time.
+
+34
+00:01:58,186 --> 00:02:02,852
+Use case two: a demanding customer who accepts only twenty percent of shelf life consumed.
+
+35
+00:02:02,852 --> 00:02:07,415
+The neural network needs thirteen trucks instead of eight and costs twelve percent more,
+
+36
+00:02:07,415 --> 00:02:08,349
+still all on time.
+
+37
+00:02:08,949 --> 00:02:13,266
+Use case three: a stress test with five hundred orders, half of them needing cold.
+
+38
+00:02:13,266 --> 00:02:18,321
+The model decides the whole mixed fleet and every plan is validated against capacity and expiry.
+
+39
+00:02:18,921 --> 00:02:20,854
+Use case four: your own orders.
+
+40
+00:02:20,854 --> 00:02:26,340
+Paste or upload a CSV and the system checks every line, tells you exactly what is wrong,
+
+41
+00:02:26,340 --> 00:02:27,524
+and plans the rest.
+
+42
+00:02:28,124 --> 00:02:29,396
+Performance scales well.
+
+43
+00:02:29,396 --> 00:02:31,514
+From twenty-five to five hundred orders,
+
+44
+00:02:31,514 --> 00:02:34,745
+consolidated plans cost about a third of one truck per order.
+
+45
+00:02:34,745 --> 00:02:38,877
+The neural network answers in about eight seconds even at five hundred orders.
+
+46
+00:02:39,477 --> 00:02:45,439
+Testing: 72 automated tests on three levels, unit, integration against the real API and database,
+
+47
+00:02:45,439 --> 00:02:50,664
+and acceptance scenarios from the project statement, with 89.6 percent code coverage.
+
+48
+00:02:51,264 --> 00:02:54,556
+Inside, a static web app talks to a FastAPI back end.
+
+49
+00:02:54,556 --> 00:03:00,331
+Planning is a pipeline: load orders, build the instance with expiry deadlines, run an engine,
+
+50
+00:03:00,331 --> 00:03:02,877
+validate the plan, and compute the fleet.
+
+51
+00:03:03,477 --> 00:03:09,314
+Our own neural network scores every candidate next stop from seventeen features and picks one with a softmax.
+
+52
+00:03:09,314 --> 00:03:12,955
+It learns by imitation of OR-Tools, over eighteen hundred scenarios.
+
+53
+00:03:13,977 --> 00:03:19,048
+A second training round raised agreement with OR-Tools from fifty-nine to sixty-seven percent,
+
+54
+00:03:19,048 --> 00:03:21,206
+and cut the cost gap to four point four.
+
+55
+00:03:21,206 --> 00:03:24,605
+Honestly: it gets close to the optimiser, but does not beat it.
+
+56
+00:03:25,205 --> 00:03:28,586
+Everything is open: source code on GitHub, a project report,
+
+57
+00:03:28,586 --> 00:03:32,136
+a user manual and an installation guide in English and Spanish.
+
+58
+00:03:32,136 --> 00:03:35,122
+Install it in five minutes and plan your first route.
