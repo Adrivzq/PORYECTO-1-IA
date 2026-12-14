@@ -14,7 +14,6 @@ env/
 !.env.example
 
 # Test and coverage
-a.py
 .pytest_cache/
 .coverage
 .coverage.*
@@ -35,17 +34,10 @@ dist/
 build/
 *.egg-info/
 
-# Local tooling
-.claude/
-docs/_build/
-data/road_cache.db
-data/fuel_cache.json
+# Local caches, training intermediates and build output
+data/clean/road_cache.db
+data/clean/fuel_cache.json
 models/labelled_scenarios.pkl
 models/labelled_partial.pkl
 models/mlp_checkpoints.pkl
-
-# Video work files (screenshots, narration, frames)
-docs/video/assets/
-docs/video/_work/
-data/clean/road_cache.db
-data/clean/fuel_cache.json
+docs/_build/

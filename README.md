@@ -28,8 +28,8 @@ simulación de los camiones en circulación.
 | Caducidad | Fecha de caducidad del pedido = la del producto que antes caduca. Exigencia de frescura configurable |
 | Interfaz | Mapa a pantalla completa, rutas sobre carreteras reales (OSRM) coloreadas por velocidad de circulación, mapa realista (OpenStreetMap), simulación de los camiones sobre la carretera, simulación temporal, diagrama de flota, comparador de motores e informe del modelo |
 | Calidad | 72 pruebas automáticas (unitarias, integración y aceptación) |
-| Documentación | Español: `docs/Memoria_Proyecto1.docx` y `docs/Manual_Usuario.docx` · English: `docs/Project_Report_EN.docx`, `docs/User_Manual_EN.docx` y `docs/Installation_and_Deployment_Guide_EN.docx` |
-| Vídeo | `docs/video/` (demo de ~3,5 min: recorrido comercial + casos de uso, pruebas y funcionamiento interno; versiones EN y ES con subtítulos) |
+| Documentación (en inglés) | Informe técnico `docs/Project_Report.docx` · manual de usuario `docs/User_Manual.docx` · guía de instalación y despliegue `docs/Installation_and_Deployment_Guide.docx` |
+| Vídeo | `docs/video/`: demo de unos 3,5 min (recorrido comercial, casos de uso, pruebas y funcionamiento interno), en inglés y en español con subtítulos `.srt` |
 
 ## Puesta en marcha
 
@@ -75,13 +75,14 @@ pip install -r requirements-dev.txt
 python scripts/train_models.py            # 1.800 escenarios, 3 arquitecturas, 40 escenarios de evaluación
 python scripts/train_models.py --reuse-labels   # repite solo el entrenamiento con los escenarios ya etiquetados
 python scripts/benchmark.py
-python scripts/make_figures.py
+python scripts/make_figures.py             # figuras en español; con --lang en, en inglés
+python scripts/capture_screenshots.py http://127.0.0.1:8000   # capturas de la interfaz (con el servidor en marcha)
 ```
 
 El etiquetado con OR-Tools es lo más lento (unos 35 minutos con 6 procesos) y necesita unos 6 GB de RAM libres.
 Se guarda por tandas en `models/labelled_partial.pkl` y se puede reanudar; cada red entrenada se guarda en
 `models/mlp_checkpoints.pkl`. Los pesos anteriores se conservan en `models/neural_policy_v1.npz` para comparar la
-versión 1 con la 2 sobre los mismos escenarios (ver la memoria, apartado 7.8).
+versión 1 con la 2 sobre los mismos escenarios (ver el informe técnico).
 
 **Qué hace el entrenamiento:** la red imita a OR-Tools. Los escenarios mezclan pedidos de ambiente y de frío, flota
 mixta, 30–120 pedidos, 3 capacidades y 4 niveles de frescura. Se entrena con entropía cruzada sobre un softmax entre
@@ -90,7 +91,9 @@ candidatos, optimizador Adam, tasa de aprendizaje adaptativa y parada temprana, 
 ### Pruebas
 
 ```powershell
-python -m pytest
+pip install -r requirements-dev.txt
+python -m pytest                      # 72 pruebas: unitarias, integración y aceptación
+python scripts/run_tests_report.py    # además guarda docs/test_results.json con resultados y cobertura
 ```
 
 ### Configuración y despliegue
@@ -100,18 +103,8 @@ La aplicación lee variables de entorno (o un fichero `.env`, ver `.env.example`
 Para varios usuarios: `uvicorn src.api:app --host 0.0.0.0 --port 8000 --workers 4`. Hay un `Dockerfile` y un
 `docker-compose.yml` (`docker compose up --build`), **no probados** porque en la máquina de desarrollo no hay Docker.
 La guía completa (servicio systemd/Windows, nginx con HTTPS, solución de problemas) está en
-`docs/Installation_and_Deployment_Guide_EN.docx`.
+`docs/Installation_and_Deployment_Guide.docx`.
 
-### Vídeo de la demo
-
-```powershell
-python scripts/capture_video_assets.py http://127.0.0.1:8000 docs/video/assets   # con el servidor en marcha
-python scripts/run_tests_report.py                                              # resultados reales para la escena de pruebas
-python scripts/make_video.py --lang en --assets docs/video/assets               # o --lang es
-```
-
-Dibuja los fotogramas con Pillow a partir de las capturas reales, las figuras y los resultados del benchmark y de las
-pruebas, sintetiza la voz con el motor de voz de Windows (SAPI) y codifica con ffmpeg (`pip install imageio-ffmpeg` si no lo tienes).
 
 ## Cómo funciona
 
@@ -124,7 +117,7 @@ pedidos ──► fechas de fabricación y caducidad ──► matriz de distanc
   desde un único almacén (Mataró). Un pedido nunca se divide entre camiones.
 * **Fechas**: la fabricación empieza el día siguiente al pedido y dura el tiempo de su producto más lento; el camión
   sale cuando todo el pedido está listo. La vida útil se cuenta desde la fabricación *just-in-time* de cada línea
-  (ver la memoria: aplicar la fórmula literal del enunciado deja el 100 % de los pedidos inviables).
+  (ver el informe técnico: aplicar la fórmula literal del enunciado deja el 100 % de los pedidos inviables).
 * **Flota mínima**: los viajes se asignan a camiones reutilizando cada camión cuando regresa a la planta
   (opcionalmente se permite retrasar una salida dentro de su margen de caducidad).
 * **Red neuronal**: en cada paso puntúa a los pedidos candidatos y elige el siguiente destino del camión (o volver a la
@@ -140,14 +133,19 @@ src/                 Núcleo de la aplicación
   instance.py        Construcción del problema (fechas, distancias, compartimentos)
   evaluation.py      Validación de rutas, KPIs y asignación de flota
   repository.py      Acceso a la base de datos
+  roads.py, fuel.py  Rutas por carretera (OSRM) y precio del gasóleo, con caché local
   solvers/           OR-Tools, constructor de rutas, red neuronal y heurísticas
   ml/                Generación de escenarios y entrenamiento
 web/                 Frontend (HTML, CSS y JavaScript sin build)
-scripts/             Base de datos, entrenamiento, benchmark, figuras y capturas
 tests/               Pruebas unitarias, de integración y de aceptación
-data/                Volcado original y base SQLite
-models/              Pesos entrenados e informe de entrenamiento
-docs/                Memoria, manual de usuario, figuras y capturas
+scripts/             Base de datos, entrenamiento, benchmark, figuras, capturas e informe de pruebas
+data/
+  raw/               Volcado MySQL original
+  clean/             Base SQLite de trabajo y escenario de prueba de 500 pedidos (SQL, CSV y base)
+models/              Pesos entrenados (v1 y v2) e informe de entrenamiento
+docs/                Informe técnico, manual de usuario, guía de instalación, benchmark, resultados de
+                     pruebas, figuras (`figures/` en español, `figures_en/` en inglés), capturas y vídeo
+Dockerfile, docker-compose.yml, .env.example, run.py, requirements*.txt
 ```
 
 ## API
