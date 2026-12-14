@@ -47,3 +47,5 @@ models/mlp_checkpoints.pkl
 # Video work files (screenshots, narration, frames)
 docs/video/assets/
 docs/video/_work/
+data/clean/road_cache.db
+data/clean/fuel_cache.json
